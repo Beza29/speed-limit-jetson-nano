@@ -10,14 +10,14 @@ Master IoT project (GPU/CUDA course) by **Bezawit Asrat Ayalew** and **Chaïna A
 
 Each frame (1280×720) is resized to 640×360, then:
 
-| Step | Where | Method |
-| --- | --- | --- |
-| 1. Red mask | GPU (own kernel) | red if `R > 80`, red > 50 % of `R+G+B`, `R > G + 40` |
-| 2. Clean mask | GPU (own kernels) | 3×3 erosion then dilation (opening) |
-| 3. Find circles | CPU | flood fill, box filters, circularity `C = 4πA/P² > 0.85` |
-| 4. Read number | CPU | 32×32 patch compared with templates; score ≥ 0.50 and margin ≥ 0.15, otherwise unknown (`?`) |
-| 5. Confirm | CPU | 5 identical readings before the display changes |
-| 6. Display | GPU (cudaFont) | white text on black, top-left |
+| Step            | Where             | Method                                                                                       |
+| --------------- | ----------------- | -------------------------------------------------------------------------------------------- |
+| 1. Red mask     | GPU (own kernel)  | red if `R > 80`, red > 50 % of `R+G+B`, `R > G + 40`                                         |
+| 2. Clean mask   | GPU (own kernels) | 3×3 erosion then dilation (opening)                                                          |
+| 3. Find circles | CPU               | flood fill, box filters, circularity `C = 4πA/P² > 0.85`                                     |
+| 4. Read number  | CPU               | 32×32 patch compared with templates; score ≥ 0.50 and margin ≥ 0.15, otherwise unknown (`?`) |
+| 5. Confirm      | CPU               | 5 identical readings before the display changes                                              |
+| 6. Display      | GPU (cudaFont)    | white text on black, top-left                                                                |
 
 ## Hardware setup
 
@@ -29,13 +29,12 @@ Jetson Nano with an Arducam IMX519 CSI camera on a 3D-printed stand.
 
 Debug output while testing: for each candidate, its size and circularity `C` (`CIRCLE` or `rejected`), then the reading with the best and second-best template scores (`-1` = unknown).
 
-| Debug output | Debug output |
-| --- | --- |
-| ![debug output 1](screenshots/debug-output-1.jpg) | ![debug output 2](screenshots/debug-output-2.jpg) |
-
-| Reading the number | Empty circle |
-| --- | --- |
-| ![readings](screenshots/readings.png) | ![detection](screenshots/detection.png) |
+| Debug output                                      |
+| ------------------------------------------------- | --------------------------------------- |
+| ![debug output 1](screenshots/debug-output-1.jpg) |
+| Reading the number                                | Empty circle                            |
+| ---                                               |
+| ![readings](screenshots/readings.png)             | ![detection](screenshots/detection.png) |
 
 Red mask in green, detected circles in yellow, reading above each box. Left: `110` is read correctly, while the `90` sign is not clear enough and gives `?`; with two signs in view the display is not updated. Right: an empty circle is detected but read as `?`.
 
