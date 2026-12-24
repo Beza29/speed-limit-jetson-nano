@@ -29,12 +29,11 @@ Jetson Nano with an Arducam IMX519 CSI camera on a 3D-printed stand.
 
 Debug output while testing: for each candidate, its size and circularity `C` (`CIRCLE` or `rejected`), then the reading with the best and second-best template scores (`-1` = unknown).
 
-| Debug output                                      |
-| ------------------------------------------------- | --------------------------------------- |
-| ![debug output 1](screenshots/debug-output-1.jpg) |
-| Reading the number                                | Empty circle                            |
-| ---                                               |
-| ![readings](screenshots/readings.png)             | ![detection](screenshots/detection.png) |
+<img src="screenshots/debug-output-1.jpg" width="500" alt="Debug output">
+
+| Reading the number                    | Empty circle                            |
+| ------------------------------------- | --------------------------------------- |
+| ![readings](screenshots/readings.png) | ![detection](screenshots/detection.png) |
 
 Red mask in green, detected circles in yellow, reading above each box. Left: `110` is read correctly, while the `90` sign is not clear enough and gives `?`; with two signs in view the display is not updated. Right: an empty circle is detected but read as `?`.
 
