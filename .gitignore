@@ -1,0 +1,12 @@
+# build files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+video_viewer
+
+# run outputs
+results.csv
+boxes.csv
+frames/
+patch_*.pgm
